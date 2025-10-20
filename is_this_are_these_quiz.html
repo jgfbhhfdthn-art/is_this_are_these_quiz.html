@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>قاعدة Is this / Are these — موقع تعليمي تفاعلي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f7fb;
+    --card:#ffffff;
+    --accent:#0b63d1;
+    --accent-2:#00a86b;
+    --muted:#6b7280;
+    --danger:#e24b4b;
+    --glass: rgba(255,255,255,0.6);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:'Cairo',sans-serif;
+    background:linear-gradient(180deg, #eef4ff 0%, var(--bg) 100%);
+    color:#123;
+    direction:rtl;
+    -webkit-font-smoothing:antialiased;
+  }
+  header{
+    padding:26px 18px;
+    text-align:center;
+    background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    color:#fff;
+    border-bottom-left-radius:28px;
+    border-bottom-right-radius:28px;
+  }
+  header h1{margin:0;font-size:1.7rem}
+  header p{margin:6px 0 0;color:rgba(255,255,255,0.92)}
+  .wrap{max-width:1100px;margin:28px auto;padding:18px}
+  .grid{
+    display:grid;
+    grid-template-columns: 1fr 420px;
+    gap:20px;
+  }
+  @media(max-width:980px){ .grid{grid-template-columns:1fr} }
+
+  .card{
+    background:var(--card);
+    border-radius:12px;
+    padding:18px;
+    box-shadow:0 8px 30px rgba(10,20,40,0.06);
+  }
+
+  /* Lesson styles */
+  .lesson h2{ color:var(--accent); margin:4px 0 10px;}
+  .badge{ display:inline-block; background:var(--accent); color:white; padding:6px 10px; border-radius:999px; font-weight:600; margin-bottom:12px;}
+  .example{ background:linear-gradient(180deg,#f0f7ff,#ffffff); padding:12px;border-left:4px solid var(--accent); border-radius:8px; margin:12px 0;}
+  ul.tips{padding-left:18px;color:var(--muted); margin:10px 0}
+  table.notes{width:100%;border-collapse:collapse;margin-top:12px}
+  table.notes th, table.notes td{ border:1px solid #eef2fb;padding:8px;text-align:center}
+  table.notes th{ background:var(--accent); color:#fff }
+
+  /* Quiz column */
+  .controls{ display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-start; margin-bottom:14px}
+  button.btn{
+    background:var(--accent); color:#fff; border:none; padding:10px 14px; border-radius:10px; cursor:pointer; font-weight:600;
+    box-shadow: 0 6px 18px rgba(11,99,209,0.18);
+    transition: transform .12s ease, box-shadow .12s;
+  }
+  button.btn.secondary{ background:#fff; color:var(--accent); border:1px solid rgba(11,99,209,0.12); box-shadow:none}
+  button.btn:active{ transform:translateY(1px) }
+
+  .progress{
+    height:12px;border-radius:999px;background:#eaf3ff;overflow:hidden;margin:10px 0;
+  }
+  .progress > i{ display:block;height:100%; background:linear-gradient(90deg,var(--accent),var(--accent-2)); width:0%; transition:width .4s ease; }
+
+  .question{
+    border-radius:10px; padding:14px; background:#fbfdff; border:1px solid #eef4ff; margin-bottom:12px;
+  }
+  .qhead{ display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px }
+  .qnum{ font-weight:700; color:var(--accent) }
+  .options label{ display:block; margin:8px 0; padding:8px;border-radius:8px; cursor:pointer; border:1px solid transparent }
+  .options input{ margin-left:8px }
+  .options label:hover{ background:#f1f8ff; border-color:#e2f0ff }
+  .feedback{ margin-top:10px; padding:10px;border-radius:8px; display:none }
+  .feedback.correct{ background: #e9fbef; border-left:4px solid var(--accent-2); color:#0a6b3a }
+  .feedback.wrong{ background: #fff3f3; border-left:4px solid var(--danger); color:var(--danger) }
+
+  .summary{ display:none; padding:12px; margin-top:12px; border-radius:10px; background:linear-gradient(180deg,#fff,#fbfdff); border:1px solid #eef4ff }
+  .summary h3{ margin:0 0 6px; color:var(--accent) }
+
+  .meta{ font-size:13px; color:var(--muted); margin-top:8px }
+
+  /* result modal style (inline) */
+  .result{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    background:linear-gradient(90deg,#f4fff5,#fffaf5); padding:12px; border-radius:10px; margin-top:12px;
+    border:1px solid #eef7ef;
+  }
+  .result .score{ font-size:1.25rem; font-weight:700; color:var(--accent); }
+  .small{ font-size:0.95rem; color:var(--muted) }
+
+  footer{ text-align:center; color:var(--muted); margin:24px 0 80px }
+  .hint{ font-size:13px; color:#5b6470; margin-top:8px }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>دورة قصيرة — قاعدة <em>Is this / Are these</em></h1>
+  <p>شرح مُفصَّل + اختبار تفاعلي (25 سؤال) — تقييم فوري وشرح للإجابات</p>
+</header>
+
+<div class="wrap">
+  <div class="grid">
+    <!-- LEFT: LESSON -->
+    <div class="card lesson">
+      <span class="badge">الدرس</span>
+      <h2>شرح مُفصَّل ومرتب للقاعدة</h2>
+
+      <h3>1) متى نستخدم <code>this</code> و<code>these</code>؟</h3>
+      <p>القاعدة بسيطة: <strong>this</strong> تستخدم لجسم واحد قريب (مفرد). مثال: <em>this book</em>.<br>
+      <strong>these</strong> تستخدم لأكثر من عنصر (جمع) قريب. مثال: <em>these books</em>.</p>
+
+      <h3>2) ربط <code>this/these</code> مع فعل الـ <code>be</code></h3>
+      <p>في الـ English، مع <code>this</code> يجب أن نستخدم <code>is</code> (Is this ... ?). مع <code>these</code> نستخدم <code>are</code> (Are these ... ?). هذا ما يسمى <strong>inversion</strong> في الأسئلة:</p>
+      <div class="example"><strong>Statement:</strong> This is my pen. → <strong>Question:</strong> Is this my pen?</div>
+
+      <h3>3) الإجابات القصيرة (Short answers)</h3>
+      <table class="notes">
+        <tr><th>حالة</th><th>سؤال</th><th>إجابة إيجابية</th><th>إجابة سلبية</th></tr>
+        <tr><td>مفرد</td><td>Is this ... ?</td><td>Yes, it is.</td><td>No, it isn't. / No, it's not.</td></tr>
+        <tr><td>جمع</td><td>Are these ... ?</td><td>Yes, they are.</td><td>No, they aren't. / No, they're not.</td></tr>
+      </table>
+
+      <h3>4) أسئلة عن المكان (Where)</h3>
+      <p>عند السؤال عن المكان: <code>Where is</code> لشيء مفرد، و<code>Where are</code> لأشياء جمع. مثال: <em>Where is your wallet? — It's in my pocket.</em> / <em>Where are the keys? — They're in the bag.</em></p>
+
+      <h3>5) المقارنة مع <code>that / those</code></h3>
+      <p>الخلاصة: <code>this/these</code> = قريب من المتكلّم. <code>that/those</code> = بعيد عن المتكلّم. نفس قواعد مطابقة <code>is/are</code> تنطبق.</p>
+
+      <h3>6) أخطاء شائعة ونصائح عملية</h3>
+      <ul class="tips">
+        <li>لا تخلط: <code>Is these</code> خطأ — الصحيح: <code>Are these</code>.</li>
+        <li>تذكّر: <code>this → it</code> و<code>these → they</code> عند الإجابات.</li>
+        <li>إذا كان الاسم المعدود المفرد يبدأ بكلمة "family / team" قد نقول <em>the team is</em> (مفرد مع فكرة ككل) لكن مع الإشارة للأشخاص نستخدم جمع حسب المعنى — هذه حالة متقدمة لا تُستخدم هنا كثيرًا.</li>
+      </ul>
+
+      <h3>7) طريقة ذكية للمذاكرة</h3>
+      <p class="hint">جرّب أن تمسك أشياء حقيقية أمامك (قلم، مفاتيح، كتب) واسأل لنفسك بصوت عالٍ: <em>Is this my pen?</em> أو <em>Are these my keys?</em> — التكرار العملي يُرسّخ القاعدة.</p>
+
+      <div style="margin-top:14px">
+        <strong>ملاحظة:</strong> في الاختبار سيتم إظهار تفسير موجز بعد تصحيح كل سؤال لتتعلم لماذا الإجابة صحيحة أو خاطئة.
+      </div>
+    </div>
+
+    <!-- RIGHT: QUIZ -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px">
+        <div>
+          <strong>الاختبار التفاعلي</strong>
+          <div class="meta">25 سؤال — تقييم فوري مع شرح لكل سؤال</div>
+        </div>
+        <div>
+          <small id="bestScore" class="small">أفضل نتيجة محفوظة: —</small>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn" id="startBtn">▶ ابدأ الاختبار</button>
+        <button class="btn secondary" id="showAnswersBtn" title="عرض الحلول بعد محاولة">عرض الحلول</button>
+        <button class="btn secondary" id="resetBestBtn" title="مسح أفضل نتيجة">مسح أفضل نتيجة</button>
+      </div>
+
+      <div class="progress" title="تقدّم الاختبار"><i id="progressBar"></i></div>
+      <div id="quizArea"></div>
+
+      <div style="display:flex; gap:8px; margin-top:10px; justify-content:flex-end">
+        <button class="btn" id="checkBtn">✅ تحقق من الإجابات</button>
+        <button class="btn secondary" id="retryBtn">🔄 إعادة المحاولة</button>
+      </div>
+
+      <div id="resultBox" class="summary" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div style="margin-top:18px" class="card">
+    <h3>ملاحظات حول التقييم</h3>
+    <p class="small">النظام يمنحك تصحيحاً فورياً: بعد الضغط "تحقق من الإجابات" سيُظهِر لك لكل سؤال ما إذا كانت إجابته صحيحة أم خاطئة، وسيوفّر تفسيرًا موجزًا. النتيجة النهائية تُحسب وتُعرض مع حفظ أفضل نتيجة في المتصفح.</p>
+  </div>
+
+  <footer>هل تريد إضافة: أصوات/مستويات/تحميل PDF؟ اطلب أي ميزة وسأضيفها.</footer>
+</div>
+
+<script>
+/* ====== بيانات الأسئلة (25 سؤال) ======
+   كل سؤال كائن:
+   {id, type: 'mcq'|'text', q, options (if mcq), a (correct answer), explain}
+*/
+const questions = [
+  {id:1, type:'mcq', q:"(____) this your bag?", options:["Are","Is"], a:"Is", explain:"'bag' مفرد، لذا نستخدم Is this."},
+  {id:2, type:'mcq', q:"(____) these your pencils?", options:["Is","Are"], a:"Are", explain:"'pencils' جمع → Are these."},
+  {id:3, type:'mcq', q:"Where (____) my keys?", options:["is","are"], a:"are", explain:"'keys' جمع → Where are my keys?"},
+  {id:4, type:'mcq', q:"Where (____) your wallet?", options:["is","are"], a:"is", explain:"'wallet' مفرد → Where is your wallet?"},
+  {id:5, type:'mcq', q:"(____) this your phone?", options:["Is","Are"], a:"Is", explain:"'phone' مفرد → Is this your phone?"},
+  {id:6, type:'mcq', q:"(____) these your shoes?", options:["Is","Are"], a:"Are", explain:"'shoes' جمع → Are these your shoes?"},
+  {id:7, type:'mcq', q:"(____) this your umbrella?", options:["Is","Are"], a:"Is", explain:"'umbrella' مفرد → Is this your umbrella?"},
+  {id:8, type:'mcq', q:"(____) these my keys?", options:["Are","Is"], a:"Are", explain:"'keys' جمع → Are these my keys?"},
+  {id:9, type:'mcq', q:"(____) this her notebook?", options:["Is","Are"], a:"Is", explain:"'notebook' مفرد → Is this her notebook?"},
+  {id:10, type:'mcq', q:"(____) these their books?", options:["Is","Are"], a:"Are", explain:"'books' جمع → Are these their books?"},
+  {id:11, type:'mcq', q:"Where are my keys? — (____) on the table.", options:["It’s","They’re"], a:"They’re", explain:"'keys' جمع → They’re on the table."},
+  {id:12, type:'mcq', q:"Where’s your wallet? — (____) in my pocket.", options:["They’re","It’s"], a:"It’s", explain:"'wallet' مفرد → It's in my pocket."},
+  {id:13, type:'mcq', q:"Is this your pen? — (____), it is.", options:["Yes","No"], a:"Yes", explain:"إجابة موجزة إيجابية للمفرد: Yes, it is."},
+  {id:14, type:'mcq', q:"Are these your shoes? — (____), they aren’t.", options:["Yes","No"], a:"No", explain:"إجابة موجزة سلبية للجمع: No, they aren’t."},
+  {id:15, type:'mcq', q:"Where are your books? — (____) on the desk.", options:["It’s","They’re"], a:"They’re", explain:"'books' جمع → They’re on the desk."},
+  {id:16, type:'text', q:"اكمل: (____) this your watch? (استخدم 'Is' أو 'Are')", a:"Is", explain:"'watch' مفرد → Is this your watch?"},
+  {id:17, type:'text', q:"اكمل: (____) these our tickets? (استخدم 'Is' أو 'Are')", a:"Are", explain:"'tickets' جمع → Are these our tickets?"},
+  {id:18, type:'text', q:"حول الجملة الخبرية إلى سؤال: 'These keys are mine.'", a:"Are these keys mine?", explain:"حوّل 'These keys are mine.' إلى السؤال: Are these keys mine?"},
+  {id:19, type:'text', q:"حول الجملة الخبرية إلى سؤال: 'This pen is his.'", a:"Is this pen his?", explain:"حوّل 'This pen is his.' إلى السؤال: Is this pen his?"},
+  {id:20, type:'mcq', q:"(____) these your glasses? (اختر الصيغة الصحيحة)", options:["Are","Is"], a:"Are", explain:"'glasses' جمع → Are these your glasses?"},
+  {id:21, type:'mcq', q:"Choose: 'this' pairs with ___ and 'these' pairs with ___", options:["is / are","are / is"], a:"is / are", explain:"this → is, these → are."},
+  {id:22, type:'mcq', q:"Complete: 'No, _____ not.' (for a singular item)", options:["they’re","it’s"], a:"it’s", explain:"لسؤال عن مفرد: No, it's not."},
+  {id:23, type:'text', q:"اجِب بإجابة قصيرة: Is this your dictionary?", a:"Yes, it is.", explain:"إجابة موجزة للمفرد: Yes, it is. أو No, it isn't."},
+  {id:24, type:'text', q:"اجِب بإجابة قصيرة: Are these your headphones?", a:"Yes, they are.", explain:"إجابة موجزة للجمع: Yes, they are. أو No, they aren't."},
+  {id:25, type:'mcq', q:"Which is correct? 'Is this your childs?' or 'Is this your child?'", options:["Is this your childs?","Is this your child?"], a:"Is this your child?", explain:"'child' مفرد، كاتب 'childs' خطأ — plural is 'children'."}
+];
+
+/* ====== حالات الواجهة ====== */
+let started = false;
+let answers = {}; // user answers keyed by question id
+const quizArea = document.getElementById('quizArea');
+const progressBar = document.getElementById('progressBar');
+const startBtn = document.getElementById('startBtn');
+const checkBtn = document.getElementById('checkBtn');
+const retryBtn = document.getElementById('retryBtn');
+const showAnswersBtn = document.getElementById('showAnswersBtn');
+const resetBestBtn = document.getElementById('resetBestBtn');
+const resultBox = document.getElementById('resultBox');
+const bestScoreEl = document.getElementById('bestScore');
+
+function loadBest(){
+  const b = localStorage.getItem('isThisBest');
+  bestScoreEl.textContent = b ? `أفضل نتيجة محفوظة: ${b}` : 'أفضل نتيجة محفوظة: —';
+}
+loadBest();
+
+/* عرض الأسئلة */
+function renderQuiz(){
+  quizArea.innerHTML = '';
+  answers = {};
+  questions.forEach((q,i)=>{
+    const qDiv = document.createElement('div');
+    qDiv.className = 'question';
+    qDiv.id = 'q_'+q.id;
+    let inner = `<div class="qhead"><div><span class="qnum">${i+1}.</span> &nbsp; ${q.q}</div></div>`;
+    if(q.type === 'mcq'){
+      inner += `<div class="options">`;
+      q.options.forEach(opt=>{
+        // use value exactly as opt
+        inner += `<label><input type="radio" name="q${q.id}" value="${escapeHtml(opt)}"> ${opt}</label>`;
+      });
+      inner += `</div>`;
+    } else if(q.type === 'text'){
+      inner += `<div><input type="text" placeholder="اكتب إجابتك هنا" id="input_${q.id}" /></div>`;
+    }
+    inner += `<div class="feedback" id="fb_${q.id}"></div>`;
+    qDiv.innerHTML = inner;
+    quizArea.appendChild(qDiv);
+  });
+  updateProgress(0);
+}
+
+/* الهروب من الأحرف الخاصة عند إنشاء القيمة داخل value */
+function escapeHtml(s){
+  return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+/* ابدأ الاختبار */
+startBtn.addEventListener('click', ()=>{
+  started = true;
+  renderQuiz();
+  document.getElementById('startBtn').disabled = true;
+  resultBox.style.display = 'none';
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* تحقق من الإجابات */
+checkBtn.addEventListener('click', ()=>{
+  if(!started){ alert('اضغط ابدأ الاختبار أولاً'); return; }
+  // اقرأ إجابات المستخدم
+  questions.forEach(q=>{
+    if(q.type === 'mcq'){
+      const sel = document.querySelector(`input[name='q${q.id}']:checked`);
+      answers[q.id] = sel ? sel.value : null;
+    } else {
+      const val = document.getElementById(`input_${q.id}`).value.trim();
+      answers[q.id] = val || null;
+    }
+  });
+
+  // احسب النتيجة وابرز لكل سؤال
+  let correctCount = 0;
+  questions.forEach((q,i)=>{
+    const user = answers[q.id];
+    const fb = document.getElementById('fb_'+q.id);
+    fb.style.display = 'block';
+    // مقارنة ذكية: بالنسبة للحالات النصية نجمع ونقارن بصيغة مبسطة
+    const correct = normalize(q.a);
+    const userNorm = user === null ? null : normalize(user);
+    if(user !== null && userNorm === correct){
+      fb.className = 'feedback correct';
+      fb.textContent = `✅ إجابتك صحيحة. شرح: ${q.explain}`;
+      correctCount++;
+    } else {
+      fb.className = 'feedback wrong';
+      const show = q.a;
+      fb.innerHTML = `❌ إجابة خاطئة أو لم تُجب. الإجابة الصحيحة: <strong>${show}</strong>. <br><em style="color:#34495e">${q.explain}</em>`;
+    }
+    // تمييز خانة الاختيار بصريًا
+    const qDiv = document.getElementById('q_'+q.id);
+    if(user !== null && userNorm === correct) qDiv.style.borderColor = '#e6fbef';
+    else qDiv.style.borderColor = '#fdecec';
+  });
+
+  // عرض النتيجة النهائية
+  const percent = Math.round((correctCount / questions.length) * 100);
+  let msg = '';
+  if(percent === 100) msg = '🌟 ممتاز! تحكّمت في القاعدة تمامًا.';
+  else if(percent >= 85) msg = '👏 أداء رائع.';
+  else if(percent >= 60) msg = '🙂 جيد — جيد جدًا، راجع بعض الأخطاء.';
+  else msg = '😅 تحتاج تدريب أكثر، كرّر الدرس وحاول مرة أخرى.';
+  resultBox.style.display = 'block';
+  resultBox.innerHTML = `<h3>النتيجة النهائية</h3>
+    <div class="result">
+      <div><span class="score">${correctCount} / ${questions.length}</span><div class="small">${percent}%</div></div>
+      <div style="text-align:right"><div class="small">${msg}</div><div class="small">هل تريد أن أجهّز لك مراجعة للأخطاء؟ اكتب "مراجعة"</div></div>
+    </div>`;
+  // حفظ أفضل نتيجة
+  const prevBest = Number(localStorage.getItem('isThisBest') || 0);
+  if(percent > prevBest){
+    localStorage.setItem('isThisBest', percent);
+    loadBest();
+  }
+  // تحديث شريط التقدم ل100%
+  updateProgress(100);
+});
+
+/* إعادة محاولة */
+retryBtn.addEventListener('click', ()=>{
+  started = true;
+  renderQuiz();
+  resultBox.style.display = 'none';
+});
+
+/* عرض الحلول فقط (يُظهِر الإجابة الصحيحة دون اعتبار لإجابتك) */
+showAnswersBtn.addEventListener('click', ()=>{
+  if(!started){ alert('اضغط ابدأ الاختبار أولاً'); return; }
+  questions.forEach(q=>{
+    const fb = document.getElementById('fb_'+q.id);
+    fb.style.display = 'block';
+    fb.className = 'feedback';
+    fb.innerHTML = `الإجابة الصحيحة: <strong>${q.a}</strong>. <br><em style="color:#34495e">${q.explain}</em>`;
+    // تلوين السؤال بلون محايد
+    const qDiv = document.getElementById('q_'+q.id);
+    qDiv.style.borderColor = '#eef4ff';
+  });
+});
+
+/* مسح أفضل نتيجة */
+resetBestBtn.addEventListener('click', ()=>{
+  if(confirm('هل تريد مسح أفضل نتيجة محفوظة؟')) {
+    localStorage.removeItem('isThisBest');
+    loadBest();
+  }
+});
+
+/* دوال مساعدة */
+function normalize(s){
+  if(s === null) return null;
+  // remove punctuation, lowercase, trim, normalize extra spaces
+  return String(s).toLowerCase().replace(/[.,!?]/g,'').replace(/\s+/g,' ').trim();
+}
+
+function updateProgress(percent){
+  // if percent is 0..100
+  const bar = document.querySelector('#progressBar > i') || progressBar;
+  // compute based on answered
+  if(percent === undefined){
+    // compute from answers count
+    let answered = 0;
+    questions.forEach(q=>{ if(answers[q.id]) answered++; });
+    percent = Math.round((answered/questions.length)*100);
+  }
+  document.getElementById('progressBar').style.display = 'block';
+  document.getElementById('progressBar').style.width = '100%';
+  document.querySelector('#progressBar > i').style.width = percent + '%';
+}
+
+/* عند بدء الصفحة قم بإعداد عنصر شريط التقدم داخلي */
+(function init(){
+  // إضافة عنصر داخلي progressBar > i
+  if(!document.querySelector('#progressBar > i')){
+    const p = document.getElementById('progressBar');
+    p.innerHTML = '<i style="width:0%"></i>';
+  }
+  // تهيئة واجهة بدون أسئلة حتى يضغط المستخدم Start
+  quizArea.innerHTML = `<p class="small">اضغط <strong>ابدأ الاختبار</strong> لعرض الأسئلة. يمكنك الضغط <strong>عرض الحلول</strong> بعد المحاولة أو أثناءها.</p>`;
+  loadBest();
+})();
+</script>
+
+</body>
+</html>
